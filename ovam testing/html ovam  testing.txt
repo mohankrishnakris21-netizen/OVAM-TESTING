@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple E-Commerce</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+    }
+    header {
+      background: #222;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px;
+      justify-content: center;
+    }
+    .product {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      width: 200px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .product img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+    .product h3 {
+      margin: 10px 0 5px;
+    }
+    .product p {
+      color: #555;
+    }
+    .product button {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+    .product button:hover {
+      background: #218838;
+    }
+    .cart {
+      background: white;
+      padding: 20px;
+      margin: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .cart h2 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- ISSUE 1: Missing closing </h1> tag -->
+    <h1>🛒 Simple E-Commerce Store
+  </header>
+
+  <div class="container" id="product-list"></div>
+
+  <div class="cart">
+    <h2>Your Cart</h2>
+    <ul id="cart-items"></ul>
+    <!-- ISSUE 2: Wrong span ID used in JS ("cart-total-price" instead of "cart-total") -->
+    <h3>Total: $<span id="cart-total-price">0</span></h3>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Laptop", price: 750, image: "https://via.placeholder.com/200x150?text=Laptop" },
+      { id: 2, name: "Headphones", price: 50, image: "https://via.placeholder.com/200x150?text=Headphones" },
+      { id: 3, name: "Smartphone", price: 500, image: "https://via.placeholder.com/200x150?text=Smartphone" },
+      { id: 4, name: "Watch", price: 120, image: "https://via.placeholder.com/200x150?text=Watch" }
+    ];
+
+    const cart = [];
+    const productList = document.getElementById("product-list");
+    const cartItems = document.getElementById("cart-items");
+    const cartTotal = document.getElementById("cart-total"); // ISSUE: This ID doesn't exist
+
+    products.forEach(product => {
+      const div = document.createElement("div");
+      div.classList.add("product");
+      div.innerHTML = `
+        <img src="${product.image}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <p>$${product.price}</p>
+        <button onclick="addToCart(${product.id})">Add to Cart</button>
+      `;
+      productList.appendChild(div);
+    });
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      cart.push(product);
+      renderCart();
+    }
+
+    function renderCart() {
+      cartItems.innerHTML = "";
+      let total = 0;
+      cart.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.name} - $${item.price}`;
+        cartItems.appendChild(li);
+        total += item.price;
+      });
+      if (cartTotal) {
+        cartTotal.textContent = total;
+      }
+    }
+  </script>
+</body>
+</html>
